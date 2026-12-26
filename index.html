@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Muffincoal • Games &amp; code</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+
+  <meta name="theme-color" content="#100e1d">
+  <meta name="description" content="I make games, write code, and try out new ideas. Welcome to my little corner of the internet!">
+  <meta property="og:title" content="Muffincoal">
+  <meta property="og:type" content="website">
+  <meta property="og:description" content="I make games, write code, and try out new ideas. Welcome to my little corner of the internet!">
+</head>
+
+<body id="top">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header>
+    <a class="home" href="#top">muffincoal<span>.</span></a>
+    <a class="coffee" href="https://buymeacoffee.com/muffincoal"
+       target="_blank" rel="noopener noreferrer" aria-label="Buy me a coffee (opens in a new tab)">
+      <span>Buy me a coffee</span>
+    </a>
+  </header>
+
+  <main id="main">
+    <div class="intro">
+      <p class="hello">Hey, I’m</p>
+      <h1>Muffincoal<span>.</span></h1>
+
+      <p class="description">
+        I make games, write code, and try out new ideas.
+        Welcome to my little corner of the internet!
+      </p>
+
+      <a class="github" href="https://github.com/Muffincoal">Find me on GitHub</a>
+    </div>
+
+    <div class="sky">
+      <div class="moon"></div>
+      <div class="sparkles"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="mountains"></div>
+      <div class="valley"></div>
+      <div class="pines"></div>
+    </div>
+
+    <button id="koko" type="button" aria-label="Pet Koko" title="Pet Koko"></button>
+  </main>
+
+  <footer>
+    <p>Made with <img src="assets/icons/heart.svg" alt="love"> by Muffincoal</p>
+    <p>
+      Art by <a href="https://ansimuz.itch.io/mountain-dusk-parallax-background">ansimuz</a>
+      &amp; <a href="https://jamesurobertson.itch.io/koko">James U. Robertson</a>
+    </p>
+  </footer>
+
+  <script>
+    const koko = document.getElementById('koko');
+    let hideHeart;
+
+    koko.addEventListener('click', () => {
+      clearTimeout(hideHeart);
+      koko.classList.add('happy');
+      hideHeart = setTimeout(() => koko.classList.remove('happy'), 1500);
+    });
+  </script>
+</body>
+</html>

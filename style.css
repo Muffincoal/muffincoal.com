@@ -1,0 +1,503 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url("assets/fonts/dm-sans.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Jersey 10";
+  src: url("assets/fonts/jersey-10.woff2") format("woff2");
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+  --night: #100e1d;
+  --sky: #150e2c;
+  --lavender: #d3baff;
+  --pink: #ffaccd;
+  --pixel: "Jersey 10", monospace;
+  --max-width: 1180px;
+  --page-width: min(81%, var(--max-width));
+}
+
+* { box-sizing: border-box; }
+h1, p { margin: 0; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  background: var(--night);
+  color: #f7f4ff;
+  font: 1rem/1.6 "DM Sans", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  color: var(--night);
+  background: var(--pink);
+}
+
+:focus-visible {
+  outline: 3px solid #ffd69f;
+  outline-offset: 5px;
+}
+
+.skip {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 3;
+  padding: 10px 20px;
+  background: #cab0ff;
+  color: var(--night);
+  transform: translateY(-180%);
+}
+
+.skip:focus { transform: none; }
+
+header, footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-inline: calc((100% - var(--page-width)) / 2);
+}
+
+header {
+  min-height: 83px;
+  border-bottom: 1px solid #ffffff0f;
+}
+
+.home {
+  padding-left: 50px;
+  background: url("favicon.svg") left center / 38px no-repeat;
+  image-rendering: pixelated;
+  font: 2.25rem/38px var(--pixel);
+}
+
+.home span, h1 span { color: var(--pink); }
+
+.coffee, .github {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 9px;
+}
+
+.coffee::before, .github::before,
+.github::after, .hello::after {
+  content: "";
+  flex: none;
+  width: 1.15em;
+  height: 1.15em;
+  background: center / contain no-repeat;
+}
+
+.coffee::before, .github::before {
+  width: 21px;
+  height: 21px;
+}
+
+.coffee::before { background-image: url("assets/icons/coffee.svg"); }
+.github::before { background-image: url("assets/icons/github.svg"); }
+.github::after  { background-image: url("assets/icons/external.svg"); }
+
+.coffee {
+  gap: 10px;
+  padding: 10px 17px;
+  border: 1px solid #725043;
+  background: #30232e;
+  color: #ffe4c3;
+  font-size: .94rem;
+  font-weight: 650;
+}
+
+.coffee:hover {
+  background: #493134;
+  border-color: #efb681;
+}
+
+main {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 510px;
+  background: var(--sky);
+}
+
+.intro {
+  width: var(--page-width);
+  margin-inline: auto;
+  padding-block: 74px 96px;
+}
+
+.hello {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  font-size: clamp(1.35rem, 1.8vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.hello::after {
+  background-image: url("assets/icons/wave.svg");
+  transform: rotate(-12deg);
+}
+
+h1 {
+  margin: 2px 0 15px -.017em;
+  font: clamp(6.7rem, 9.6vw, 9.4rem)/.92 var(--pixel);
+  letter-spacing: .003em;
+  color: var(--lavender);
+  text-shadow: 0 .04em #7656ac, 0 .07em #211336;
+}
+
+h1 span { text-shadow: 0 .04em #b05d93, 0 .07em #211336; }
+
+.description {
+  max-width: 24em;
+  font-size: clamp(1.1rem, 1.39vw, 1.28rem);
+  font-weight: 450;
+  color: #e2deef;
+  text-wrap: pretty;
+  text-shadow: 0 1px 5px #171125;
+}
+
+.github {
+  justify-content: center;
+  gap: 11px;
+  margin-top: 32px;
+  min-height: 50px;
+  padding: 11px 20px;
+  border: 1px solid #dfcdff;
+  background: #cab0ff;
+  box-shadow: 0 3px #8e6ab8;
+  color: #221335;
+  font-weight: 700;
+}
+
+.github:hover { background: #dfcaff; }
+
+.github:active {
+  transform: translateY(3px);
+  box-shadow: none;
+}
+
+/* Mountain Dusk */
+.sky {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  image-rendering: pixelated;
+  background: linear-gradient(
+    #180e36, #432273 26%, #a84398 43%, #ff8e88 57%, #ffb47c 75%
+  );
+}
+
+.sky::before, .sky::after,
+.sparkles, .mountains, .valley, .pines {
+  position: absolute;
+  inset: 0;
+}
+
+.sky::before {
+  content: "";
+  background: url("assets/clouds.png") 28vw bottom / auto 88% repeat-x;
+  filter: hue-rotate(-38deg) saturate(1.3);
+  mask-image: linear-gradient(black 35%, transparent 58%);
+  opacity: .63;
+}
+
+.sky::after {
+  content: "";
+  background:
+    linear-gradient(to top, var(--night), transparent 16%),
+    linear-gradient(to right, #130d2aec, #130d2ae6 27%, #180c32ab 43%, transparent 62%);
+}
+
+/* Crop the moon out of the original sky. */
+.moon {
+  position: absolute;
+  top: 6%;
+  left: 66%;
+  height: min(82%, 51vw);
+  aspect-ratio: 4 / 3;
+  transform: translateX(-51%);
+  background: url("assets/sky.png") center / contain no-repeat;
+  mask-image: radial-gradient(circle closest-side at 51% 18%, #000 60%, #0005 64%, transparent);
+  filter: brightness(1.1) sepia(.22);
+  mix-blend-mode: screen;
+}
+
+.mountains, .valley, .pines { background-repeat: repeat-x; }
+
+.mountains {
+  background-image: url("assets/middle-mountains.png"), url("assets/far-mountains.png");
+  background-position: 50vw bottom;
+  background-size: 68% 77%;
+  filter: hue-rotate(-5deg) saturate(1.04) brightness(.98);
+}
+
+.valley {
+  background-image: url("assets/myst.png"), url("assets/far-trees.png");
+  background-position: 19vw bottom;
+  background-size: 78% 88%;
+  filter: hue-rotate(-10deg);
+}
+
+.pines {
+  background-image: url("assets/near-trees.png");
+  background-position: 24vw bottom;
+  background-size: 84% 90%;
+}
+
+.sparkles {
+  background:
+    radial-gradient(1.7px at 14% 12%, #feeaff 95%, transparent) 0 0 / 201px 179px,
+    radial-gradient(1px   at 50% 46%, #ffbbd9 95%, transparent) 0 0 / 153px 92px,
+    radial-gradient(1.4px at 86% 30%, #fff8c4 95%, transparent) 0 0 / 178px 129px,
+    radial-gradient(1px   at 42% 84%, #cd99ff 95%, transparent) 0 0 / 139px 130px;
+  mask-image: linear-gradient(black, transparent 56%);
+}
+
+.sparkles i {
+  position: absolute;
+  width: 14px;
+  height: 14px;
+  background: #ffe2a3;
+  clip-path: polygon(
+    40% 0, 60% 0, 60% 32%, 70% 32%, 70% 42%,
+    100% 42%, 100% 58%, 70% 58%, 70% 68%, 60% 68%,
+    60% 100%, 40% 100%, 40% 68%, 30% 68%, 30% 58%,
+    0 58%, 0 42%, 30% 42%, 30% 32%, 40% 32%
+  );
+}
+
+.sparkles i:first-child  { left: 45%; top: 16%; }
+.sparkles i:nth-child(2) { left: 82%; top: 21%; animation-delay: -1.6s; }
+.sparkles i:nth-child(3) { left: 55%; top: 32%; animation-delay: -.8s; }
+.sparkles i:nth-child(4) { left: 58%; top: 9%;  animation-delay: -2s; }
+.sparkles i:nth-child(5) { left: 92%; top: 14%; animation-delay: -1.2s; }
+
+#koko {
+  position: absolute;
+  right: max(10%, (100% - var(--max-width)) / 2);
+  bottom: 0;
+  width: 95px;
+  height: 65px;
+  padding: 0;
+  border: 0;
+  background: url("assets/koko.png") 0 0 / 400% 100% no-repeat;
+  image-rendering: pixelated;
+  cursor: pointer;
+  transform: scaleX(-1);
+  filter: brightness(1.25)
+          drop-shadow(0 -2px 0 #ffc1e6af)
+          drop-shadow(0 0 12px #c597ff52);
+}
+
+#koko::after {
+  content: "";
+  position: absolute;
+  top: -26px;
+  right: 12px;
+  width: 25px;
+  height: 20px;
+  background: url("assets/heart.png") center / contain no-repeat;
+  opacity: 0;
+}
+
+#koko.happy::after { opacity: 1; }
+
+footer {
+  padding-block: 22px;
+  border-top: 1px solid #38304a;
+  color: #c0b9d1;
+  font-size: .92rem;
+}
+
+footer img {
+  width: 1.15em;
+  height: 1.15em;
+  margin-inline: .12em;
+  vertical-align: -.2em;
+}
+
+footer a {
+  color: var(--lavender);
+  text-decoration: underline;
+  text-decoration-color: #615077;
+  text-underline-offset: 4px;
+}
+
+footer a:hover { color: var(--pink); }
+
+@media (max-width: 1100px) {
+  :root { --page-width: 88%; }
+
+  .sky::after {
+    background:
+      linear-gradient(to top, var(--night), transparent 16%),
+      linear-gradient(to right, #130d2afb 10%, #130d2ac4 43%, transparent 68%);
+  }
+}
+
+@media (max-width: 850px) {
+  header { min-height: 73px; }
+
+  .home {
+    padding-left: 41px;
+    background-size: 32px;
+    font-size: 2rem;
+    line-height: 32px;
+  }
+
+  .intro { padding-block: 54px 84px; }
+  h1 { font-size: 5.85rem; }
+  .description { max-width: 19em; }
+  #koko { width: 76px; height: 52px; }
+}
+
+/* On phones and portrait tablets the landscape sits below the intro. */
+@media (max-width: 700px), (max-aspect-ratio: 9/10) {
+  main {
+    flex-direction: column;
+    text-align: center;
+    background:
+      radial-gradient(1.5px at 9% 9%, #e6bfff, transparent),
+      radial-gradient(2px at 89% 19%, #c394fe, transparent),
+      radial-gradient(1.5px at 74% 4%, #fff5cd, transparent),
+      radial-gradient(1.5px at 25% 7%, #9f94fe, transparent),
+      radial-gradient(1.5px at 96% 33%, #f8bfff, transparent),
+      radial-gradient(1.5px at 5% 32%, #b094fe, transparent),
+      var(--sky);
+  }
+
+  .intro { padding-block: 44px 0; }
+
+  .hello {
+    justify-content: center;
+    gap: 8px;
+    font-size: 1.25rem;
+  }
+
+  h1 {
+    margin-bottom: 16px;
+    font-size: clamp(4rem, 19.5vw, 7rem);
+  }
+
+  .description {
+    max-width: 24em;
+    margin-inline: auto;
+    font-size: 1.06rem;
+    text-wrap: balance;
+  }
+
+  .github {
+    min-height: 46px;
+    margin-top: 24px;
+    padding: 9px 16px;
+    font-size: .95rem;
+  }
+
+  .sky {
+    position: relative;
+    inset: auto;
+    flex: 1 0 max(280px, 54vw);
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .sky::before { background-position: left bottom; }
+
+  .sky::after {
+    background: linear-gradient(var(--sky), transparent 12% 82%, var(--night));
+  }
+
+  .moon { left: 34%; height: 88%; }
+  .sparkles i:first-child { left: 13%; top: 27%; }
+
+  .mountains {
+    background-position: 18vw bottom;
+    background-size: 108% 74%;
+  }
+
+  .valley {
+    background-position: -12vw bottom;
+    background-size: 113% 86%;
+  }
+
+  .pines {
+    background-position: -3vw bottom;
+    background-size: 115% 95%;
+  }
+
+  #koko { width: 63px; height: 44px; }
+
+  #koko::after {
+    top: -22px;
+    right: 6px;
+    width: 20px;
+    height: 16px;
+  }
+}
+
+@media (max-width: 570px) {
+  .home { font-size: 1.85rem; }
+
+  .coffee {
+    gap: 7px;
+    padding: 9px 11px;
+    font-size: .825rem;
+  }
+
+  footer {
+    flex-direction: column;
+    gap: 4px;
+    padding-block: 16px;
+    font-size: .82rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .coffee { padding: 10px; }
+  .coffee span { display: none; }
+  .intro { padding-top: 33px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a {
+    transition: color .18s, border-color .18s, background-color .18s, transform .18s;
+  }
+
+  .sparkles i { animation: glint 3s infinite; }
+  #koko { animation: idle .8s steps(4) infinite; }
+  #koko.happy::after { animation: love 1.5s ease-out; }
+}
+
+@keyframes glint {
+  0%, 100% { opacity: .2; }
+  45% { opacity: 1; }
+}
+
+/* At 100% the strip has moved three frames. The loop needs four steps. */
+@keyframes idle {
+  to { background-position: 133.3333% 0; }
+}
+
+@keyframes love {
+  from { opacity: 0; transform: translateY(10px); }
+  25%, 70% { opacity: 1; }
+  to { opacity: 0; transform: translateY(-15px); }
+}
